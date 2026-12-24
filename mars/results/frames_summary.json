@@ -1,0 +1,40 @@
+{
+ "candidate_frames_per_tracklet": 16,
+ "pose": {
+  "cand_max": 16,
+  "sec_per_frame": 0.2054951012134552,
+  "n_procs": 4,
+  "candidate_frames": 297825,
+  "estimated_hours": 5.000128963962197
+ },
+ "selection": {
+  "train": {
+   "tracklets": 8298,
+   "all_4_by_pose": 7637,
+   "shorter_than_4_frames": 0,
+   "shorter_than_8_frames": 86,
+   "pose_spread_diverse": 0.35636035577610814,
+   "pose_spread_even": 0.2892540809168905,
+   "spread_compared_on": 3764
+  },
+  "test": {
+   "tracklets": 11310,
+   "all_4_by_pose": 8249,
+   "shorter_than_4_frames": 3,
+   "shorter_than_8_frames": 173,
+   "pose_spread_diverse": 0.35638810823185185,
+   "pose_spread_even": 0.2888775278595581,
+   "spread_compared_on": 3784
+  }
+ },
+ "cache_gb": {
+  "train": 0.745067356,
+  "test": 0.413551656
+ },
+ "cache_images": {
+  "train": 126898,
+  "test": 71387
+ },
+ "good_frames_percent_mean": 65.71666666666667,
+ "problems": []
+}

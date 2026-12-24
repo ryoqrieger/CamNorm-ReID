@@ -101,20 +101,24 @@ class ImageStore:
         self._prepare(split)
         return len(self._map[split]) if split in self._map else None
 
-    def read(self, split, name):
+    def raw(self, split, name):
+        """The bytes of the original jpg file."""
         self._prepare(split)
         if split in self._root:
-            im = Image.open(self._root[split] / name[:4] / name)
-        else:
-            im = Image.open(io.BytesIO(self._zip[split].read(self._map[split][name])))
-        return im.convert('RGB')
+            return (self._root[split] / name[:4] / name).read_bytes()
+        return self._zip[split].read(self._map[split][name])
+
+    def read(self, split, name):
+        return Image.open(io.BytesIO(self.raw(split, name))).convert('RGB')
 
 
 def evaluate_mars(qf, gf, q_pid, q_cam, g_pid, g_cam, ks=(1, 5, 10, 20)):
     """Official MARS scoring. Vectors are compared by cosine similarity.
     For each query the gallery tracklets of junk (person -1) and of the same person in the same camera are ignored.
     Distractors (person 0) stay in the gallery as wrong answers.
-    A query with no right answer left in the gallery scores 0 (it counts in the average)."""
+    A query with no right answer left in the gallery cannot be answered by any model. Two averages are returned:
+      rank1, rank5, ..., mAP          over the queries that have a right answer (the usual way to report MARS);
+      all_rank1, ..., all_mAP         over all queries, where an unanswerable query counts as 0 (strict)."""
     qf = qf / np.linalg.norm(qf, axis=1, keepdims=True); gf = gf / np.linalg.norm(gf, axis=1, keepdims=True)
     sim = qf @ gf.T
     n, kmax = len(qf), max(ks)
@@ -128,7 +132,10 @@ def evaluate_mars(qf, gf, q_pid, q_cam, g_pid, g_cam, ks=(1, 5, 10, 20)):
         hits = np.where(m)[0]
         if hits[0] < kmax: cmc[i, hits[0]:] = 1
         ap[i] = np.mean((np.arange(len(hits)) + 1) / (hits + 1))
-    out = {'rank%d' % k: 100 * cmc[:, k - 1].mean() for k in ks}
-    out['mAP'] = 100 * ap.mean(); out['queries'] = n; out['queries_with_a_right_answer'] = int(valid.sum())
+    out = {}
+    for k in ks:
+        out['rank%d' % k] = 100 * cmc[valid, k - 1].mean(); out['all_rank%d' % k] = 100 * cmc[:, k - 1].mean()
+    out['mAP'] = 100 * ap[valid].mean(); out['all_mAP'] = 100 * ap.mean()
+    out['queries'] = n; out['queries_with_a_right_answer'] = int(valid.sum())
     out['best_possible_rank1'] = 100 * valid.mean()
     return out
