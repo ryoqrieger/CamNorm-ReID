@@ -1,20 +1,3 @@
-# raw datasets (iLIDS-VID archive, MARS images)
-raw/
-
-# trained weights and checkpoints
-models/
-*.pt
-*.pth
-*.ckpt
-
-# large cached clips and frame caches
-**/clips.npz
-mars/features/cache/
-mars/features/frames_*.npy
-
-# python and notebook leftovers
-__pycache__/
-.ipynb_checkpoints/
-
 # folders
+raw/
 toby/
