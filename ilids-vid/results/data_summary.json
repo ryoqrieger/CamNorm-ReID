@@ -1,0 +1,28 @@
+{
+  "clips": 600,
+  "people": 300,
+  "frames": 42459,
+  "frames_per_clip": [
+    22,
+    70.765,
+    192
+  ],
+  "pose": [
+    {
+      "camera": 1,
+      "good frames (%)": 71.7,
+      "clips with fewer than 4 good frames": 13
+    },
+    {
+      "camera": 2,
+      "good frames (%)": 72.8,
+      "clips with fewer than 4 good frames": 21
+    }
+  ],
+  "clips_all_four_by_pose": 566,
+  "clips_compared": 245,
+  "pose_difference": {
+    "diverse": 0.5109347460829482,
+    "even": 0.3557328722914871
+  }
+}

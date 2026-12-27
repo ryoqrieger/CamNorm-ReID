@@ -1,3 +1,19 @@
-# folders
+# datasets and private folder
 raw/
 toby/
+
+# large files made by the notebooks
+clips.npz
+cache/
+pose_parts/
+*.part.npz
+*.bin
+*.task
+*.pt
+*.pth
+*.ckpt
+*.zip
+
+# temporary files
+__pycache__/
+.ipynb_checkpoints/
