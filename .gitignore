@@ -13,6 +13,8 @@ pose_parts/
 *.pth
 *.ckpt
 *.zip
+pose_train.npz
+pose_test.npz
 
 # temporary files
 __pycache__/
