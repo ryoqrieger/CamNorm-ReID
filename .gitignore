@@ -16,6 +16,9 @@ pose_parts/
 pose_train.npz
 pose_test.npz
 noreid_*.npz
+emb/
+ilids_to_mars/
+mars_to_ilids/
 
 # temporary files
 __pycache__/
